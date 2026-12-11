@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه هوشمند پایش و پشتیبان تصمیم نارسایی قلبی | بیمارستان قلب تهران</title>
+<meta name="description" content="دموی سامانه پایش از راه دور بیماران نارسایی قلبی پس از ترخیص: پنل بیمار، ثبت علائم روزانه، موتور تریاژ سه‌رنگ و داشبورد پرستار/پزشک.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="landing">
+  <div class="land-head">
+    <div class="lg" id="lg"></div>
+    <h1>سامانه هوشمند پایش و پشتیبان تصمیم نارسایی قلبی</h1>
+    <p>پایش روزانه بیمار پس از ترخیص، تریاژ خودکار سبز/زرد/قرمز و پیشنهادهای مبتنی بر گایدلاین برای تیم درمان</p>
+  </div>
+  <div class="roles">
+    <a class="role" href="patient.html">
+      <div class="ri" style="background:#e3f4f2;color:#0e8c87" id="r1"></div>
+      <h2>پنل بیمار</h2>
+      <p>نسخه موبایل، ساده و خوانا برای سالمندان</p>
+      <ul><li>وضعیت امروز با کد رنگی</li><li>ثبت وزن و علائم در ۳ مرحله</li><li>چک‌لیست داروها و آموزش هوشمند</li></ul>
+    </a>
+    <a class="role" href="clinician.html">
+      <div class="ri" style="background:#e3edf6;color:#145a7a" id="r2"></div>
+      <h2>پنل پزشک / پرستار پیگیری</h2>
+      <p>داشبورد تریاژ و آلارم‌های اولویت‌دار</p>
+      <ul><li>کارت‌های آماری و جدول تریاژ هوشمند</li><li>روند ۱۴ روزه وزن و فشار خون</li><li>پیشنهاد CDSS و ثبت پیگیری</li></ul>
+    </a>
+  </div>
+  <div class="zones-strip" id="zs"></div>
+  <div class="land-foot">
+    <p>برای دیدن جریان کامل: پنل بیمار و پنل پزشک را در دو تب باز کنید. هر ثبتی که بیمار انجام دهد، بلافاصله در داشبورد پزشک دیده می‌شود.</p>
+    <p>نسخه نمایشی؛ بیماران ساختگی‌اند و داده‌ها فقط در مرورگر شما ذخیره می‌شوند. <button id="reset">بازنشانی داده‌های دمو</button></p>
+  </div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/cdss.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+  document.getElementById('lg').innerHTML = HF.icon('heart');
+  document.getElementById('r1').innerHTML = HF.icon('heart');
+  document.getElementById('r2').innerHTML = HF.icon('users');
+  document.getElementById('zs').innerHTML = ['green','yellow','red'].map(k => HF.zoneBadge(HF.ZONE[k]) ).join('');
+  document.getElementById('reset').onclick = () => { HF.reset(); HF.toast('داده‌های دمو بازنشانی شد', 'ok'); };
+</script>
+</body>
+</html>
